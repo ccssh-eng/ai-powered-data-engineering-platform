@@ -55,7 +55,7 @@ services:
     container_name: ai_platform_airflow_webserver
     command: webserver
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     mem_limit: 1024m           # était 768m
     cpus: 0.5
 

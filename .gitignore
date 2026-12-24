@@ -8,3 +8,9 @@ __pycache__/
 airflow/logs/
 airflow/logs/
 ai_assistant/logs/
+
+# Secrets
+.env
+.env.*
+!.env.example
+kubernetes/secret.yaml
