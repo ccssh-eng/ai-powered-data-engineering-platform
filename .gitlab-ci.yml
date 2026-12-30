@@ -68,6 +68,8 @@ build:
     - docker push $DOCKER_IMAGE:latest
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
+      when: manual
+      allow_failure: true
 
 # ============================================================
 # STAGE 4 — DEPLOY via GitLab Agent
@@ -83,5 +85,19 @@ deploy:
     - kubectl get cronjob customer-etl-cronjob -n ai-platform
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
+      when: manual
+      allow_failure: true
   needs:
     - build
+
+# ===========================================================
+# STAGE 5 - Secret Scan
+# ============================================================
+secret-scan:
+  stage: test
+  image:
+    name: zricethezav/gitleaks:latest
+    entrypoint: [""]
+  script:
+    - gitleaks detect --source . --redact --verbose
+
