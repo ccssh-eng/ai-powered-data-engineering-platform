@@ -131,5 +131,19 @@ Score : **91.5% — EXCELLENT**
 └── ARCHITECTURE.md     # Documentation architecture
 ```
 
-##  Auteur : Cédric SH — DevOps Data Engineer
+## Gestion des secrets
+
+Aucun secret n'est versionné dans ce dépôt.
+
+- **Docker Compose** : les valeurs sensibles sont lues depuis un fichier `.env` local, ignoré par Git. Copiez `.env.example` en `.env` et remplacez chaque `CHANGE_ME` par une valeur forte (`openssl rand -hex 16`).
+- **Kubernetes** : `kubernetes/secret.example.yaml` est un modèle. Le vrai secret est créé hors Git :
+  ```bash
+  kubectl create secret generic etl-secret -n ai-platform \
+    --from-literal=POSTGRES_PASSWORD='<mot-de-passe-fort>'
+  ```
+- **Exposition réseau** : les services (PostgreSQL, Prometheus, Grafana, Airflow) sont liés à `127.0.0.1`.
+- **Détection** : un scan [gitleaks](https://github.com/gitleaks/gitleaks) s'exécute à chaque push et pull request. En local : `gitleaks detect --source . --redact --log-opts="--all"`.
+
+Ne commitez jamais `.env` ni un fichier `Secret` Kubernetes contenant de vraies valeurs. Le base64 n'est pas du chiffrement.
+##  Auteur : Cédric SH — DevOps Engineer
 ```
